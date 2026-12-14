@@ -7,7 +7,7 @@ let isLoaded = false;
 genres.addEventListener("mouseenter", () => {
     let ModalHTML = '';
 
-    if (!isLoaded) { fetch('https://api.themoviedb.org/3/genre/movie/list?language=ko', TMDB_CONFIG.options)
+    if (!isLoaded) { tmdbFetch('https://api.themoviedb.org/3/genre/movie/list?language=ko')
         .then(res => res.json())
         .then(res => res.genres)
         .then(re => {
@@ -49,7 +49,7 @@ const inventory = document.querySelector(".inventory");
                 }
             });
 
-            fetch(`https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=ko-KR&page=${page}&region=KR&sort_by=popularity.desc`, TMDB_CONFIG.options)
+            tmdbFetch(`https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=ko-KR&page=${page}&region=KR&sort_by=popularity.desc`)
                 .then(res => res.json())
                 .then(res => res.results)
                 .then(res => {

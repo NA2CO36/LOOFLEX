@@ -9,7 +9,7 @@ let isLoaded = false;
 genres.addEventListener("mouseenter", () => {
     let ModalHTML = '';
 
-    if (!isLoaded) { fetch('https://api.themoviedb.org/3/genre/movie/list?language=ko', TMDB_CONFIG.options)
+    if (!isLoaded) { tmdbFetch('https://api.themoviedb.org/3/genre/movie/list?language=ko')
         .then(res => res.json())
         .then(res => res.genres)
         .then(re => {
@@ -30,7 +30,7 @@ genres.addEventListener("mouseenter", () => {
 }})
 // POPULARITY MOVIES => slide img
 
-        fetch('https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=ko-KR&page=1&region=KR&sort_by=popularity.desc', TMDB_CONFIG.options)
+        tmdbFetch('https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=ko-KR&page=1&region=KR&sort_by=popularity.desc')
     .then(res => res.json())
     .then(res => res.results)
     .then(async (movies) => { // async 추가
@@ -42,7 +42,7 @@ genres.addEventListener("mouseenter", () => {
 
             if (movie) {
                 try {
-                    const detailRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?append_to_response=images&language=ko-KR&include_image_language=ko,en,null`, TMDB_CONFIG.options);
+                    const detailRes = await tmdbFetch(`https://api.themoviedb.org/3/movie/${movie.id}?append_to_response=images&language=ko-KR&include_image_language=ko,en,null`);
                     const movieData = await detailRes.json();
 
                     const logos = movieData.images?.logos || [];
@@ -95,7 +95,7 @@ const movies = document.querySelector(".movies");
 const nowPlaying = async () => {
 
     try {
-        const response = await fetch('https://api.themoviedb.org/3/movie/now_playing?language=ko-KR&page=1&region=KR', TMDB_CONFIG.options);
+        const response = await tmdbFetch('https://api.themoviedb.org/3/movie/now_playing?language=ko-KR&page=1&region=KR');
         const res = await response.json();
         const topFiveMovies = res.results.slice(1, 6);
     

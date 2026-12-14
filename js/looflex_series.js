@@ -7,7 +7,7 @@ let isLoaded = false;
 genres.addEventListener("mouseenter", () => {
     let ModalHTML = '';
 
-    if (!isLoaded) { fetch('https://api.themoviedb.org/3/genre/movie/list?language=ko', TMDB_CONFIG.options)
+    if (!isLoaded) { tmdbFetch('https://api.themoviedb.org/3/genre/movie/list?language=ko')
         .then(res => res.json())
         .then(res => res.genres)
         .then(re => {
@@ -86,7 +86,7 @@ const fetchSeriesMovies = async (categoryName) => {
         
     
     if (category.type === 'collection') {
-        return fetch(`https://api.themoviedb.org/3/collection/${category.id}?language=ko-KR`, TMDB_CONFIG.options)
+        return tmdbFetch(`https://api.themoviedb.org/3/collection/${category.id}?language=ko-KR`)
         .then(res => res.json())
         .then(datas => {console.log(datas.parts)
             datas.parts.forEach((data) => {
@@ -106,7 +106,7 @@ const fetchSeriesMovies = async (categoryName) => {
         ? `with_keywords=${category.keywordId}` 
         : `with_companies=${category.companyId}`;
 
-        return fetch(`https://api.themoviedb.org/3/discover/movie?${filterParam}&sort_by=${category.sortBy}&language=ko-KR&page=1`, TMDB_CONFIG.options)
+        return tmdbFetch(`https://api.themoviedb.org/3/discover/movie?${filterParam}&sort_by=${category.sortBy}&language=ko-KR&page=1`)
         .then(res => res.json())
         .then(datas => {console.log(datas.results)
                 datas.results.forEach((data) => {

@@ -7,7 +7,7 @@ let isLoaded = false;
 genres.addEventListener("mouseenter", () => {
     let ModalHTML = '';
 
-    if (!isLoaded) { fetch('https://api.themoviedb.org/3/genre/movie/list?language=ko', TMDB_CONFIG.options)
+    if (!isLoaded) { tmdbFetch('https://api.themoviedb.org/3/genre/movie/list?language=ko')
         .then(res => res.json())
         .then(res => res.genres)
         .then(re => {
@@ -36,8 +36,8 @@ let inventoryHTML = '';
 const showid = async (genresId) => {
     const [movieRes, genreRes] = 
     await Promise.all([
-        fetch(`https://api.themoviedb.org/3/discover/movie?with_genres=${genresId}&sort_by=popularity.desc&language=ko&page=1`, TMDB_CONFIG.options),
-        fetch(`https://api.themoviedb.org/3/genre/movie/list?language=ko`, TMDB_CONFIG.options)
+        tmdbFetch(`https://api.themoviedb.org/3/discover/movie?with_genres=${genresId}&sort_by=popularity.desc&language=ko&page=1`),
+        tmdbFetch(`https://api.themoviedb.org/3/genre/movie/list?language=ko`)
     ]);
 
     const movieData = await movieRes.json();

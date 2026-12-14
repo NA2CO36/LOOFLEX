@@ -11,7 +11,7 @@ const datas = async (movieId) => {
     const storedMovies = document.querySelector(".stored-movies");
 
     try {
-        const response = await fetch(`https://api.themoviedb.org/3/movie/${movieId}?append_to_response=credits,videos,images,watch/providers&language=ko-KR`, TMDB_CONFIG.options);
+        const response = await tmdbFetch(`https://api.themoviedb.org/3/movie/${movieId}?append_to_response=credits,videos,images,watch/providers&language=ko-KR`);
         const res = await response.json();
 
         const backdropPath = res.images?.backdrops?.[0]?.file_path;
